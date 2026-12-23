@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Une surprise t'attend</title>
+
+  <!-- Site privé : on demande aux moteurs de recherche de ne pas le référencer -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0E211B">
+
+  <!-- Aperçu affiché quand le lien est partagé (WhatsApp, etc.). Voir README, « Aperçu du lien ». -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Une surprise t'attend">
+  <meta property="og:description" content="Quelqu'un a préparé ceci pour toi.">
+  <meta property="og:image" content="assets/images/decorations/apercu.jpg">
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icone-180.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Repères permanents : progression, sommaire, musique ===== -->
+  <header class="reperes">
+    <div class="avancee" aria-hidden="true"><span></span></div>
+    <button class="repere" id="bouton-sommaire" type="button" aria-haspopup="dialog" hidden>Sommaire</button>
+    <button class="repere repere--musique" id="bouton-musique" type="button" aria-pressed="false" hidden>
+      <span class="ondes" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="repere__texte">Musique</span>
+    </button>
+  </header>
+
+  <main id="experience">
+
+    <!-- ===== ACTE 1 : la porte de Noël ===== -->
+    <section class="scene scene--porte" id="porte" data-encre="claire" aria-labelledby="titre-porte" hidden>
+      <div class="fond paysage" aria-hidden="true">
+        <div class="ambiance"></div>
+        <div class="couche couche--lointaine"><img src="assets/images/decorations/foret-lointaine.svg" alt=""></div>
+        <div class="couche couche--proche">
+          <img src="assets/images/decorations/foret-proche.svg" alt="">
+          <svg class="lueurs" viewBox="0 0 1600 600"></svg>
+        </div>
+        <div class="couche couche--maison">
+          <svg class="maison" viewBox="670 330 260 210">
+            <defs>
+              <radialGradient id="halo"><stop offset="0" stop-color="#FFD98A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
+              <linearGradient id="carreau" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9B8"/><stop offset="1" stop-color="#F0B45C"/></linearGradient>
+              <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFDf9A" stop-opacity=".85"/><stop offset="1" stop-color="#FFDF9A" stop-opacity="0"/></linearGradient>
+              <linearGradient id="bois" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5B3626"/><stop offset="1" stop-color="#3A2118"/></linearGradient>
+            </defs>
+            <circle cx="760" cy="448" r="62" fill="url(#halo)"/><circle cx="840" cy="448" r="62" fill="url(#halo)"/>
+            <!-- fumée et cheminée -->
+            <path class="fumee" d="M846 346c-7-9 7-14 1-23M846 346c-7-9 7-14 1-23" fill="none" stroke="#C9D3CB" stroke-width="5" stroke-linecap="round" opacity=".22"/>
+            <path d="M838 352h15v40h-15z" fill="#4A2A1E"/><path d="M835 349h21v6h-21z" fill="#DDE6DF"/>
+            <!-- murs, puis toit enneigé -->
+            <path d="M736 410L800 360L864 410V475H736z" fill="url(#bois)"/>
+            <path d="M736 424H864M736 437H864M736 450H864M736 463H864" stroke="#2B1710" stroke-width="1" opacity=".55"/>
+            <path d="M721 419L800 356L879 419L872 426L800 369L728 426z" fill="#24130D"/>
+            <path d="M719 415C742 398 778 366 800 349C822 366 858 398 881 415C884 419 879 424 873 420L800 363L727 420C721 424 716 419 719 415z" fill="#E4ECE4"/>
+            <circle cx="800" cy="394" r="7.5" fill="url(#carreau)" stroke="#24130D" stroke-width="2"/><path d="M800 387v14M793 394h14" stroke="#24130D" stroke-width="1.2"/>
+            <!-- fenêtres -->
+            <g stroke="#24130D" stroke-width="2"><path d="M749 432h22v23h-22zM829 432h22v23h-22z" fill="url(#carreau)"/><path d="M760 432v23M749 443h22M840 432v23M829 443h22" stroke-width="1.4"/></g>
+            <path d="M746 455h28v4h-28zM826 455h28v4h-28z" fill="#E4ECE4"/>
+            <!-- porte -->
+            <path class="allee" d="M788 475H812L846 536H754z" fill="url(#sol)"/>
+            <path d="M785 476V442a15 15 0 0 1 30 0V476z" fill="#24130D"/>
+            <path d="M788 475V442a12 12 0 0 1 24 0V475z" fill="#FFF1CC"/>
+            <g class="battant"><path d="M788 475V442a12 12 0 0 1 24 0V475z" fill="#7C1524"/><path d="M800 431V475" stroke="#5B0D19" stroke-width="1"/><circle cx="800" cy="447" r="5" fill="none" stroke="#3E7A5F" stroke-width="2.6"/><circle cx="800" cy="452.4" r="1.3" fill="#D8B878"/><circle cx="808.6" cy="458" r="1" fill="#D8B878"/></g>
+            <path d="M716 476c26-7 50-4 68-3M816 473c22-1 46-3 70 4" stroke="#DDE6DF" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <g class="guirlande-toit"></g>
+          </svg>
+        </div>
+        <img class="premier-plan premier-plan--gauche" src="assets/images/decorations/sapin-premier-plan.svg" alt="">
+        <img class="premier-plan premier-plan--droite" src="assets/images/decorations/sapin-premier-plan.svg" alt="">
+        <div class="eclat"></div>
+      </div>
+      <div class="defile"><div class="corps">
+        <h1 class="porte__nom" id="titre-porte" data-texte="porte.adresse" data-lettres></h1>
+        <div class="porte__phrases"></div>
+        <div class="accroche">
+          <p class="porte__invitation manuscrit" data-texte="porte.invitation"></p>
+          <svg class="fil" id="fil-porte" aria-hidden="true"></svg>
+          <button class="etiquette" id="ouvrir" type="button"><span data-simple="porte.bouton"></span></button>
+          <button class="reprendre" id="reprendre" type="button" hidden>Reprendre là où tu t'étais arrêtée</button>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- ===== ACTE 2 : la lettre ===== -->
+    <section class="scene scene--lettre" id="lettre" data-encre="foncee" aria-labelledby="titre-lettre" hidden>
+      <div class="fond papier" aria-hidden="true"></div>
+      <div class="defile"><div class="corps">
+        <p class="lettre__date" data-simple="lettre.date"></p>
+        <h2 class="lettre__titre" id="titre-lettre" data-texte="lettre.titre" data-ajuster></h2>
+        <p class="lettre__sous-titre manuscrit" data-texte="lettre.sousTitre"></p>
+        <svg class="fil" id="fil-lettre" aria-hidden="true"></svg>
+        <p class="lettre__texte texte" data-texte="lettre.texte"></p>
+        <button class="suite" type="button" data-suite><span data-simple="lettre.suite"></span></button>
+      </div></div>
+    </section>
+
+    <!-- ===== ACTE 3, question 1 : la guirlande ===== -->
+    <section class="scene scene--question scene--aime" id="aime" data-encre="claire" aria-labelledby="titre-aime" hidden>
+      <div class="fond" aria-hidden="true"></div>
+      <svg class="fil guirlande" id="fil-aime" aria-hidden="true"></svg>
+      <div class="defile"><div class="corps">
+        <div class="tete"><h2 class="question" id="titre-aime" data-texte="aime.question"></h2></div>
+        <p class="aime__phrases texte"></p>
+        <p class="aime__final" data-texte="aime.final"></p>
+        <button class="suite" type="button" data-suite><span data-simple="aime.suite"></span></button>
+      </div></div>
+    </section>
+
+    <!-- ===== Question 2 : le nœud qui se défait ===== -->
+    <section class="scene scene--question scene--admire" id="admire" data-encre="claire" aria-labelledby="titre-admire" hidden>
+      <div class="fond" aria-hidden="true"></div>
+      <div class="defile"><div class="corps">
+        <div class="tete">
+          <h2 class="question" id="titre-admire" data-texte="admire.question"></h2>
+          <svg class="fil" id="fil-admire" aria-hidden="true"></svg>
+        </div>
+        <div class="admire__etapes"></div>
+        <div class="admire__paragraphes texte"></div>
+        <div class="robot">
+          <svg class="fil" id="fil-robot" aria-hidden="true"></svg>
+          <p class="robot__phrase"></p>
+        </div>
+        <button class="suite" type="button" data-suite><span data-simple="admire.suite"></span></button>
+      </div></div>
+    </section>
+
+    <!-- ===== Question 3 : le surnom écrit par le fil ===== -->
+    <section class="scene scene--question scene--momie" id="momie" data-encre="foncee" aria-labelledby="titre-momie" hidden>
+      <div class="fond" aria-hidden="true"></div>
+      <div class="defile"><div class="corps">
+        <div class="tete">
+          <h2 class="question" id="titre-momie"><span data-texte="momie.question"></span> <span class="surnom"><span class="surnom__texte" data-simple="surnom"></span></span></h2>
+          <svg class="surnom__trace" viewBox="50 100 1520 430" aria-hidden="true" hidden>
+            <path d="M253 349C247 345 232 330 218 325C204 320 187 316 172 317C157 318 139 321 126 328C113 335 101 345 93 357C85 369 78 387 77 402C76 417 78 432 84 445C90 458 99 469 110 478C121 487 136 494 152 498C168 502 187 504 205 503C223 502 242 500 260 493C278 486 294 476 310 463C326 450 341 432 355 412C369 392 382 366 395 340C408 314 423 281 432 258C441 235 447 216 451 200C455 184 457 170 456 160C455 150 447 140 443 140C439 140 432 147 430 158C428 169 429 189 431 205C433 221 434 228 441 256C448 284 460 336 470 375C480 414 495 471 500 490C508 472 529 418 545 383C561 348 578 313 595 280C612 247 634 209 650 183C666 157 685 136 692 126C688 138 675 174 668 200C661 226 654 255 650 280C646 305 645 327 646 350C647 373 649 400 655 420C661 440 670 458 680 470C690 482 705 491 715 494C725 497 735 491 742 486C749 481 753 472 758 462C763 452 766 435 774 424C782 413 798 402 803 397C799 400 786 407 780 415C774 423 769 436 767 445C765 454 765 462 768 470C771 478 779 489 786 494C793 499 803 501 812 501C821 501 831 498 838 493C845 488 852 477 856 468C860 459 862 447 863 438C864 429 863 420 861 413C859 406 854 399 850 395C846 391 843 391 839 391C835 391 830 393 828 397C826 401 824 408 825 415C826 422 828 430 832 437C836 444 842 450 848 455C854 460 861 462 868 464C875 466 883 466 890 465C897 464 905 462 912 457C919 452 924 446 930 438C936 430 941 415 945 407C949 399 952 393 956 389C960 385 963 383 966 384C969 385 973 387 975 393C977 399 977 404 977 420C977 436 975 478 975 489C980 483 993 469 1003 455C1013 441 1028 416 1035 407C1042 398 1044 400 1048 398C1052 396 1056 395 1060 396C1064 397 1069 399 1071 405C1073 411 1074 416 1074 430C1074 444 1073 481 1073 491C1078 484 1090 464 1100 450C1110 436 1125 414 1133 405C1141 396 1142 398 1147 397C1152 396 1156 395 1160 396C1164 397 1168 398 1170 404C1172 410 1173 419 1173 430C1173 441 1171 460 1172 470C1173 480 1176 486 1181 491C1186 496 1192 498 1199 498C1206 498 1213 496 1221 490C1229 484 1239 473 1246 463C1253 453 1259 444 1263 430C1267 416 1270 390 1272 382C1271 392 1266 424 1266 440C1266 456 1267 466 1270 475C1273 484 1279 492 1285 497C1291 502 1297 503 1304 503C1311 503 1319 500 1328 496C1337 492 1346 481 1356 476C1366 471 1379 470 1388 467C1397 464 1405 462 1412 456C1419 450 1426 439 1430 432C1434 425 1435 418 1434 412C1433 406 1430 400 1426 396C1422 392 1416 389 1411 389C1406 389 1398 392 1393 396C1388 400 1383 407 1380 415C1377 423 1374 436 1374 445C1374 454 1375 464 1378 471C1381 478 1386 484 1391 488C1396 492 1403 496 1410 498C1417 500 1424 502 1432 501C1440 500 1448 499 1456 495C1464 491 1473 484 1480 476C1487 468 1493 456 1500 445C1507 434 1513 420 1524 408C1535 396 1547 381 1565 372C1583 363 1604 356 1630 352C1656 348 1675 347 1720 350C1765 353 1803 365 1900 372C1997 379 2050 391 2300 392C2550 393 3217 382 3400 380"/>
+            <circle cx="1276" cy="304" r="19"/>
+          </svg>
+        </div>
+        <div class="momie__paragraphes texte"></div>
+        <svg class="fil noeuds" id="fil-noeuds" aria-hidden="true"></svg>
+        <button class="suite" type="button" data-suite><span data-simple="momie.suite"></span></button>
+      </div></div>
+    </section>
+
+    <!-- ===== Question 4 : deux mots et leur reflet ===== -->
+    <section class="scene scene--question scene--mots" id="mots" data-encre="claire" aria-labelledby="titre-mots" hidden>
+      <div class="fond" aria-hidden="true"></div>
+      <div class="defile"><div class="corps">
+        <div class="tete"><h2 class="question" id="titre-mots" data-texte="deuxMots.question"></h2></div>
+        <div class="miroir">
+          <p class="miroir__mot miroir__mot--haut"><span data-simple="deuxMots.premier"></span></p>
+          <svg class="fil" id="fil-mots" aria-hidden="true"></svg>
+          <p class="miroir__liaison" data-simple="deuxMots.liaison"></p>
+          <p class="miroir__mot miroir__mot--bas"><span data-simple="deuxMots.second"></span></p>
+        </div>
+        <button class="suite" type="button" data-suite><span data-simple="deuxMots.suite"></span></button>
+      </div></div>
+    </section>
+
+    <!-- ===== Question 5 : le jour se lève ===== -->
+    <section class="scene scene--question scene--voeux" id="voeux" data-encre="claire" aria-labelledby="titre-voeux" hidden>
+      <div class="fond" aria-hidden="true"><div class="aube"></div><div class="ambiance"></div></div>
+      <div class="defile"><div class="corps">
+        <div class="tete"><h2 class="question" id="titre-voeux" data-texte="voeux.question"></h2></div>
+        <div class="voeux__paragraphes texte"></div>
+        <div class="horizon">
+          <div class="horizon__ciel" aria-hidden="true"><div class="soleil"></div></div>
+          <p class="voeux__final" data-texte="voeux.final"></p>
+          <svg class="fil" id="fil-voeux" aria-hidden="true"></svg>
+          <button class="suite" type="button" data-suite><span data-simple="voeux.suite"></span></button>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- ===== ACTE 4 : ses photographies ===== -->
+    <section class="scene scene--toi" id="toi" data-encre="claire" aria-labelledby="titre-toi" hidden>
+      <div class="fond mur" aria-hidden="true"></div>
+      <div class="corps">
+        <div class="toi__titres">
+          <h2 class="toi__titre" id="titre-toi" data-texte="toi.titre"></h2>
+          <p class="manuscrit" data-texte="toi.sousTitre"></p>
+        </div>
+        <div class="galerie-hote" data-galerie="toi"></div>
+        <button class="suite" type="button" data-suite><span data-simple="toi.suite"></span></button>
+      </div>
+    </section>
+
+    <!-- ===== ACTE 5 : nous (quatre mises en scène possibles, voir contenu.js) ===== -->
+    <section class="scene scene--nous" id="nous" data-encre="claire" aria-labelledby="titre-nous" hidden>
+      <div class="fond" aria-hidden="true"></div>
+      <div class="defile"><div class="corps">
+        <h2 class="hors-ecran" id="titre-nous" data-simple="nous.titre"></h2>
+        <div class="nous__images"></div>
+        <div class="nous__mots">
+          <svg class="fil" id="fil-nous" aria-hidden="true"></svg>
+          <div class="nous__paragraphes texte"></div>
+          <button class="suite" type="button" data-suite><span data-simple="nous.suite"></span></button>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- ===== ACTE 6 : le dernier message ===== -->
+    <section class="scene scene--finale" id="finale" data-encre="claire" aria-labelledby="titre-finale" hidden>
+      <div class="fond nuit" aria-hidden="true"><div class="ambiance"></div></div>
+      <div class="defile"><div class="corps">
+        <div class="sapin" aria-hidden="true">
+          <img src="assets/images/decorations/sapin-final.svg" alt="">
+          <svg class="fil" id="fil-finale"></svg>
+        </div>
+        <div class="finale__mots">
+          <h2 class="finale__adresse manuscrit" id="titre-finale" data-texte="finale.adresse"></h2>
+          <div class="finale__paragraphes texte"></div>
+          <p class="finale__souhait" data-texte="finale.souhait"></p>
+          <p class="finale__signature manuscrit" data-texte="finale.signature"></p>
+          <p class="finale__signataire manuscrit" data-simple="finale.signataire"></p>
+          <button class="recommencer" id="recommencer" type="button" data-simple="finale.recommencer"></button>
+        </div>
+      </div></div>
+    </section>
+  </main>
+
+  <!-- Fil de lumière qui traverse l'écran entre deux scènes -->
+  <div class="passage" aria-hidden="true"></div>
+
+  <!-- ===== Sommaire ===== -->
+  <dialog class="sommaire" id="sommaire" aria-labelledby="titre-sommaire">
+    <h2 id="titre-sommaire">Sommaire</h2>
+    <ol></ol>
+    <p class="sommaire__note">La suite se découvre pas à pas.</p>
+    <p class="sommaire__astuce">Un texte trop lent ? Touche l'écran, il s'affiche en entier.</p>
+    <button class="fermer" type="button" data-fermer>Fermer</button>
+  </dialog>
+
+  <!-- ===== Photographie entière ===== -->
+  <dialog class="visionneuse" id="visionneuse" aria-label="Photographie en grand">
+    <figure><img alt=""><figcaption class="manuscrit"></figcaption></figure>
+    <button class="fermer" type="button" data-fermer>Fermer</button>
+  </dialog>
+
+  <noscript><p class="secours">Cette surprise a besoin de JavaScript pour s'ouvrir. Active-le dans ton navigateur, puis recharge la page.</p></noscript>
+
+  <audio id="audio" loop preload="none"></audio>
+
+  <!-- 1. les contenus à personnaliser, 2. le moteur du site -->
+  <script src="js/contenu.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

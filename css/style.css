@@ -1,0 +1,614 @@
+/* ==========================================================================
+   LE FIL D'OR : feuille de style
+   --------------------------------------------------------------------------
+    1. Couleurs et polices (à modifier ici)
+    2. Base et éléments communs
+    3. Révélation des textes
+    4. Repères : progression, sommaire, musique
+    5. Acte 1 : la porte de Noël
+    6. Acte 2 : la lettre
+    7. Acte 3 : les cinq questions
+    8. Acte 4 : ses photographies
+    9. Acte 5 : nous
+   10. Acte 6 : le dernier message
+   11. Fenêtres (sommaire, photographie)
+   12. Petits et grands écrans
+   13. Mouvement réduit
+   ========================================================================== */
+
+
+/* 1. COULEURS ET POLICES
+   ========================================================================== */
+:root {
+  --nuit-sapin: #0E211B;
+  --vert-sapin: #17392D;
+  --rouge-noel: #7C1524;
+  --bordeaux: #45101A;
+  --or: #D8B878;
+  --or-clair: #F3DFAF;
+  --or-ancien: #8F6420;      /* l'or lisible sur fond clair */
+  --ivoire: #F7F0E1;
+  --beige: #E9D8BC;
+  --brun: #3A241A;
+
+  --titres: "Imbue", "Bodoni 72", "Didot", "Playfair Display", Georgia, serif;
+  --lecture: "Petrona", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --main: "La Belle Aurore", "Bradley Hand", "Segoe Print", cursive;
+  --machine: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+
+  --corps-texte: clamp(1.1875rem, 1.08rem + .5vw, 1.5rem);
+  --marge: max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  --haut: calc(4.25rem + env(safe-area-inset-top));
+  --bas: calc(1.5rem + env(safe-area-inset-bottom));
+
+  --glisse: cubic-bezier(.22, .8, .24, 1);
+  --cinema: cubic-bezier(.65, 0, .25, 1);
+}
+
+@font-face { font-family: "Imbue"; src: url("../assets/fonts/imbue.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Petrona"; src: url("../assets/fonts/petrona.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Petrona"; src: url("../assets/fonts/petrona-italique.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "La Belle Aurore"; src: url("../assets/fonts/la-belle-aurore.woff2") format("woff2"); font-display: swap; }
+
+
+/* 2. BASE ET ÉLÉMENTS COMMUNS
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+
+html, body { height: 100%; overflow: hidden; background: var(--nuit-sapin); }
+
+body {
+  font: 400 var(--corps-texte) / 1.5 var(--lecture);
+  color: var(--ivoire);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.scene :is(h1, h2):focus { outline: none; }
+
+/* Texte réservé aux lecteurs d'écran */
+.hors-ecran { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.manuscrit { font-family: var(--main); font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem); line-height: 1.3; }
+
+/* Une scène occupe tout l'écran ; seul .defile peut défiler si le texte est long */
+.scene {
+  --encre: var(--ivoire);
+  --fil: var(--or);
+  position: fixed; inset: 0; z-index: 1; overflow: hidden;
+  background: var(--fond); color: var(--encre);
+}
+.scene.dessus { z-index: 2; }
+.fond { position: absolute; inset: 0; overflow: hidden; }
+.ambiance, .ambiance canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.defile { position: absolute; inset: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; }
+.defile::-webkit-scrollbar { display: none; }
+/* Le texte qui défile s'efface avant d'atteindre les repères du haut */
+.scene:not(.scene--porte) .defile { -webkit-mask-image: linear-gradient(transparent calc(2.4rem + env(safe-area-inset-top)), #000 calc(3.9rem + env(safe-area-inset-top))); mask-image: linear-gradient(transparent calc(2.4rem + env(safe-area-inset-top)), #000 calc(3.9rem + env(safe-area-inset-top))); }
+.scene--nous .defile:has(.grande) { -webkit-mask-image: none !important; mask-image: none !important; }
+.corps {
+  position: relative; min-height: 100%;
+  display: flex; flex-direction: column;
+  padding: var(--haut) var(--marge) var(--bas);
+  max-width: 46rem; margin-inline: auto;
+}
+
+/* Le fil d'or : tracé en JavaScript aux dimensions exactes de l'écran */
+.fil { display: block; overflow: visible; pointer-events: none; }
+.fil path { fill: none; stroke: var(--fil); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* L'invitation à continuer : le fil part du mot et sort de l'écran */
+.suite {
+  position: relative; align-self: flex-start; margin-top: auto;
+  min-height: 3.5rem; padding: .9rem 0 1.05rem;
+  font-weight: 500; font-size: 1.1875rem; line-height: 1.3; text-align: left;
+  opacity: 0; visibility: hidden; transition: opacity .7s;
+}
+.suite::after {
+  content: ""; position: absolute; left: 0; bottom: .65rem; width: 100vw; height: 1.8px;
+  background: var(--fil); transform: scaleX(0); transform-origin: left; transition: transform 1.1s var(--cinema);
+}
+.suite.prete { opacity: 1; visibility: visible; }
+.suite.prete::after { transform: scaleX(1); }
+.suite span { display: inline-block; transition: transform .35s var(--glisse); }
+.suite:active span { transform: translateX(.6rem); }
+@media (hover: hover) { .suite:hover span { transform: translateX(.6rem); } }
+
+
+/* 3. RÉVÉLATION DES TEXTES
+   Chaque mot reçoit son propre délai (--d), calculé dans script.js
+   ========================================================================== */
+.mot { display: inline-block; opacity: 0; }
+.visible .mot { animation: mot .75s var(--d, 0s) var(--glisse) both; }
+@keyframes mot { from { opacity: 0; transform: translateY(.45em); } to { opacity: 1; transform: none; } }
+
+.lettre-seule { display: inline-block; opacity: 0; }
+.visible .lettre-seule { animation: lettre 1.3s var(--d, 0s) var(--glisse) both; }
+@keyframes lettre { from { opacity: 0; filter: blur(10px); transform: translateY(.12em); } to { opacity: 1; filter: none; transform: none; } }
+
+.mot-entier { display: inline-block; white-space: nowrap; }
+.immediat .mot, .immediat .lettre-seule { animation: none; opacity: 1; }
+
+em { font-style: normal; }
+
+
+/* 4. REPÈRES
+   ========================================================================== */
+.reperes {
+  position: fixed; inset: 0 0 auto; z-index: 5; pointer-events: none;
+  display: flex; align-items: center; gap: 1rem;
+  padding: calc(.5rem + env(safe-area-inset-top)) var(--marge) 0;
+  color: var(--ivoire); transition: color .8s, opacity 1.2s;
+}
+body[data-encre="foncee"] .reperes { color: var(--brun); }
+.avancee { position: absolute; inset: 0 0 auto; height: calc(2px + env(safe-area-inset-top)); display: flex; align-items: flex-end; }
+.avancee span { flex: 1; height: 2px; background: var(--or); transform: scaleX(var(--avancee, 0)); transform-origin: left; transition: transform 1.4s var(--cinema); }
+body[data-encre="foncee"] .avancee span { background: var(--or-ancien); }
+
+.repere { pointer-events: auto; min-height: 2.75rem; font-size: 1rem; font-weight: 500; display: flex; align-items: center; gap: .6rem; }
+.repere--musique { margin-left: auto; }
+.ondes { display: flex; align-items: flex-end; gap: 3px; height: 14px; }
+.ondes i { width: 2.5px; height: 100%; background: currentColor; transform: scaleY(.45); transform-origin: bottom; opacity: .7; transition: transform .4s; }
+.ondes i:nth-child(2) { transform: scaleY(.85); }
+[aria-pressed="true"] .ondes i { opacity: 1; animation: onde 1.1s ease-in-out infinite alternate; }
+[aria-pressed="true"] .ondes i:nth-child(2) { animation-duration: .8s; }
+[aria-pressed="true"] .ondes i:nth-child(3) { animation-duration: 1.35s; }
+@keyframes onde { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+
+/* Le fil de lumière entre deux scènes */
+.passage { position: fixed; left: 0; right: 0; top: 50%; height: 2px; z-index: 4; pointer-events: none; opacity: 0; background: var(--or-clair); box-shadow: 0 0 18px 3px rgba(243, 223, 175, .55); transform: scaleX(0); transform-origin: left; }
+
+
+/* 5. ACTE 1 : LA PORTE DE NOËL
+   ========================================================================== */
+.scene--porte { --fond: var(--nuit-sapin); }
+.paysage { background: linear-gradient(#0A1814 0%, #11291F 38%, #2A4A3D 60%, #6B5A3C 74%, #2B4D43 78%); }
+
+/* Toutes les couches partagent le même cadre : la porte est à 50 % / 76 % */
+.couche, .lueurs {
+  position: absolute; left: 50%; bottom: 0;
+  width: max(100vw, 164vh); width: max(100vw, 164lvh); aspect-ratio: 1600 / 600;
+  margin-left: calc(max(100vw, 164vh) / -2); margin-left: calc(max(100vw, 164lvh) / -2);
+  transform-origin: 50% 76%;
+}
+.couche > img { width: 100%; height: 100%; max-width: none; }
+.lueurs { left: 0; margin: 0; width: 100%; }
+.maison { position: absolute; left: 41.875%; top: 55%; width: 16.25%; overflow: visible; }
+.battant { transform-box: fill-box; transform-origin: 0 50%; }
+.allee { opacity: .35; }
+.fumee { animation: fumee 7s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes fumee { from { transform: skewX(-5deg); } to { transform: skewX(8deg) translateY(-3px); } }
+.premier-plan { position: absolute; bottom: -4%; height: 62%; width: auto; max-width: none; }
+.premier-plan--gauche { left: max(-11rem, -31vw); }
+.premier-plan--droite { right: max(-13rem, -38vw); height: 50%; }
+.premier-plan--droite { transform: scaleX(-1); display: none; }   /* visible sur grand écran seulement */
+.eclat { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 84%, #FFF6DF 0%, #FBEFD5 34%, var(--ivoire) 70%); }
+.lueur { opacity: 0; transition: opacity .7s; }
+
+.scene--porte .corps { align-items: center; text-align: center; padding-top: max(15vh, var(--haut)); padding-top: max(13svh, var(--haut)); max-width: 40rem; }
+.porte__nom { width: 100%; font: 380 clamp(4rem, 22vw, 8.5rem) / .95 var(--titres); letter-spacing: -.01em; color: var(--or-clair); }
+.porte__phrases { display: grid; width: 100%; margin-top: 1.25rem; min-height: 6.4em; }
+.porte__phrase { grid-area: 1 / 1; font-size: clamp(1.3rem, 1.1rem + 1vw, 1.75rem); line-height: 1.42; text-wrap: balance; transition: opacity .8s, transform .8s; }
+.porte__phrase.partie { opacity: 0; transform: translateY(-.8rem); }
+
+/* L'étiquette cadeau, suspendue au fil */
+.accroche { position: relative; width: 100%; margin-top: -6.4em; display: flex; flex-direction: column; align-items: center; }
+.porte__invitation { margin-bottom: .4rem; }
+#fil-porte { width: 100vw; height: 4rem; }
+.etiquette {
+  position: relative; margin-top: -1.55rem; width: 11.5rem; padding: 2.55rem 1rem 1.25rem;
+  font: 500 1.3125rem / 1.2 var(--lecture); color: var(--rouge-noel);
+  opacity: 0; visibility: hidden; transform: translateY(-1.4rem) rotate(-5deg); transform-origin: 50% 1rem;
+  transition: opacity .6s, transform 1.4s var(--glisse);
+  filter: drop-shadow(0 .5rem .7rem rgba(0, 0, 0, .35));
+}
+.etiquette::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(circle at 50% 1.15rem, transparent .3rem, var(--or-ancien) .32rem, var(--or-ancien) .43rem, #F9F1DF .46rem);
+  clip-path: polygon(22% 0, 78% 0, 100% 27%, 100% 100%, 0 100%, 0 27%);
+}
+.etiquette.prete { opacity: 1; visibility: visible; transform: none; animation: balance 5.5s 1.4s ease-in-out infinite; }
+@keyframes balance { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(1.6deg); } 70% { transform: rotate(-1.6deg); } }
+.etiquette:focus-visible { outline-color: var(--or-clair); }
+.reprendre { margin-top: .9rem; min-height: 2.75rem; padding: 0 1rem; font-size: 1.0625rem; text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: .35em; text-shadow: 0 1px 10px var(--nuit-sapin); }
+
+/* L'entrée : les lumières s'allument, la porte s'ouvre, on avance */
+.scene--porte[data-etape="ouvre"] .corps { opacity: 0; transform: translateY(-2rem); transition: opacity .8s, transform 1.2s var(--cinema); }
+.scene--porte[data-etape="ouvre"] .lueur { opacity: 1; transition-delay: var(--d); }
+.scene--porte[data-etape="ouvre"] .battant { transform: scaleX(.12); transition: transform 1.3s .7s var(--cinema); }
+.scene--porte[data-etape="ouvre"] .allee { opacity: 1; transition: opacity 1.2s .8s; }
+.scene--porte[data-etape="ouvre"] .couche { will-change: transform; transition: transform 2.7s 1.05s cubic-bezier(.6, 0, .55, 1), opacity 1.6s 1.7s; }
+.scene--porte[data-etape="ouvre"] .couche--lointaine { transform: scale(1.35); }
+.scene--porte[data-etape="ouvre"] .couche--proche { transform: scale(2.6); }
+.scene--porte[data-etape="ouvre"] .couche--maison { transform: scale(7); }
+.scene--porte[data-etape="ouvre"] .premier-plan { transition: transform 2.2s 1s cubic-bezier(.6, 0, .6, 1), opacity 1.4s 1.5s; opacity: 0; }
+.scene--porte[data-etape="ouvre"] .premier-plan--gauche { transform: translateX(-60%) scale(1.7); }
+.scene--porte[data-etape="ouvre"] .premier-plan--droite { transform: translateX(60%) scale(-1.7, 1.7); }
+.scene--porte[data-etape="ouvre"] .eclat { opacity: 1; transition: opacity 1.4s 2.3s ease-in; }
+
+
+/* 6. ACTE 2 : LA LETTRE
+   ========================================================================== */
+.scene--lettre { --fond: var(--ivoire); --encre: var(--brun); --fil: var(--or-ancien); }
+/* Deux plis de papier, comme une lettre que l'on vient de déplier */
+.papier {
+  background:
+    linear-gradient(transparent calc(34% - 26px), rgba(110, 78, 44, .055) 34%, rgba(255, 255, 255, .4) calc(34% + 1px), transparent calc(34% + 22px)),
+    linear-gradient(transparent calc(68% - 26px), rgba(110, 78, 44, .055) 68%, rgba(255, 255, 255, .4) calc(68% + 1px), transparent calc(68% + 22px)),
+    radial-gradient(120% 80% at 50% 0%, #FFFAEE, var(--ivoire) 60%, #EFE3CB);
+}
+.lettre__date { align-self: flex-end; justify-self: end; font-size: 1.125rem; font-style: italic; }
+.lettre__titre { margin-top: clamp(1rem, 6svh, 4rem); font: 420 clamp(3.9rem, 21vw, 9rem) / .92 var(--titres); letter-spacing: -.012em; color: var(--rouge-noel); }
+.lettre__sous-titre { margin-top: 1rem; font-size: clamp(1.75rem, 7.4vw, 2.5rem); line-height: 1.2; color: var(--brun); }
+#fil-lettre { width: 100vw; height: 5rem; margin-left: calc(50% - 50vw); }
+.lettre__texte { max-width: 33rem; margin-bottom: 1.5rem; }
+
+
+/* 7. ACTE 3 : LES CINQ QUESTIONS
+   ========================================================================== */
+.question { font: 400 clamp(3.1rem, 15.5vw, 6.5rem) / .98 var(--titres); letter-spacing: -.01em; text-wrap: balance; }
+
+/* La question apparaît seule, au centre, puis monte pour laisser place à la réponse */
+.tete { position: relative; transform: translateY(var(--centre, 0)); }
+.scene--question[data-etape="reponse"] .tete { transform: none; transition: transform 1.2s var(--cinema); }
+.scene--question[data-etape="question"] .defile { overflow: hidden; }
+
+/* Question 1 : rouge de Noël */
+.scene--aime { --fond: var(--rouge-noel); }
+.scene--aime .fond { background: radial-gradient(120% 70% at 50% 0, #96202F, var(--rouge-noel) 55%, #641020); }
+/* La guirlande reste en place : le texte défile dessous sur les petits écrans */
+.guirlande { position: absolute; z-index: 1; inset: calc(3.7rem + env(safe-area-inset-top)) 0 auto; width: 100%; height: 3.5rem; }
+.scene--aime .defile { -webkit-mask-image: linear-gradient(transparent calc(6rem + env(safe-area-inset-top)), #000 calc(7.4rem + env(safe-area-inset-top))) !important; mask-image: linear-gradient(transparent calc(6rem + env(safe-area-inset-top)), #000 calc(7.4rem + env(safe-area-inset-top))) !important; }
+.ampoule .verre { fill: rgba(247, 240, 225, .28); transition: fill .5s; }
+.ampoule .culot { fill: var(--or); }
+.ampoule .lumiere { fill: #FFD98A; opacity: 0; transition: opacity .6s; }
+.ampoule.allumee .verre { fill: #FFF0C4; }
+.ampoule.allumee .lumiere { opacity: .28; }
+.scene--aime .corps { padding-top: calc(7.6rem + env(safe-area-inset-top)); }
+.aime__phrases { margin-top: 1.1rem; line-height: 1.46; }
+.aime__phrases em { font-family: var(--titres); font-weight: 480; font-size: 1.62em; line-height: .8; color: var(--or-clair); }
+.aime__final { margin: 1.5rem 0 1rem; font: 440 clamp(2.05rem, 9.6vw, 3.75rem) / 1.04 var(--titres); color: var(--ivoire); text-wrap: balance; }
+/* Ici les mots partent d'une autre place et rejoignent la leur (voir script.js) */
+.aime__final.visible .mot { animation: none; opacity: 1; }
+
+/* Question 2 : vert sapin */
+.scene--admire { --fond: var(--vert-sapin); }
+.scene--admire .fond { background: linear-gradient(160deg, #1D4838, var(--vert-sapin) 45%, #102A21); }
+.scene--admire .corps { padding-top: calc(4.75rem + env(safe-area-inset-top)); }
+#fil-admire { width: 100vw; height: 1.75rem; margin-left: calc(50% - 50vw); }
+.admire__etapes { margin-top: .6rem; }
+.admire__etape { font: 400 clamp(1.45rem, 6.5vw, 2.9rem) / 1.12 var(--titres); padding-left: calc(var(--rang) * clamp(.8rem, 5vw, 3.5rem)); margin-bottom: .55rem; }
+.admire__etape em { color: var(--or-clair); }
+.admire__paragraphes { margin-top: .9rem; }
+.admire__paragraphes p + p { margin-top: .6rem; }
+.robot { margin-top: 1rem; margin-bottom: .5rem; }
+#fil-robot { width: 100vw; height: 4.25rem; margin-left: calc(50% - 50vw); }
+#fil-robot path { stroke-linejoin: miter; }
+.oeil { fill: var(--or-clair); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.robot.reveille .oeil { opacity: 1; animation: oeil 4.2s .3s infinite; }
+@keyframes oeil {
+  0%, 8%, 14%, 56%, 62%, 100% { transform: none; } 11%, 59% { transform: scaleY(.1); }
+  26%, 38% { transform: translateX(4px); } 44%, 52% { transform: translateX(-4px); }
+}
+.robot__phrase { font: 400 clamp(.98rem, 4.2vw, 1.25rem) / 1.5 var(--machine); min-height: 3em; margin-top: .5rem; }
+.robot__phrase .a-venir { opacity: 0; }
+.robot.tape .fait::after { content: ""; position: absolute; width: .55em; height: 1.1em; margin: .18em 0 0 .1em; background: var(--or); animation: curseur 1s steps(2, jump-none) infinite; }
+@keyframes curseur { from { opacity: 1; } to { opacity: 0; } }
+
+/* Question 3 : beige chaud, le surnom */
+.scene--momie { --fond: var(--beige); --encre: var(--brun); --fil: var(--or-ancien); }
+.scene--momie .fond { background: radial-gradient(110% 60% at 50% 22%, #F6EAD3, var(--beige) 70%); }
+.scene--momie .question { font-size: clamp(2.3rem, 10.5vw, 4rem); text-align: center; }
+.surnom { display: block; font: 400 clamp(4.5rem, 25vw, 9rem) / 1.15 var(--main); color: var(--rouge-noel); }
+.surnom__texte { display: inline-block; clip-path: inset(-20% 100% -20% -10%); }
+.surnom__texte.visible { clip-path: inset(-20% -10%); transition: clip-path 1.9s var(--cinema); }
+/* Quand le fil dessine « Momie », le mot en police reste lisible pour les lecteurs d'écran */
+.trace-active .surnom { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.surnom__trace { display: block; width: min(100%, 36rem); margin: 1.4rem auto .6rem; overflow: visible; }
+.surnom__trace path { fill: none; stroke: var(--rouge-noel); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
+.surnom__trace circle { fill: var(--or-ancien); transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.surnom__trace.ecrit circle { transform: none; transition: transform .7s cubic-bezier(.3, 1.9, .5, 1); }
+.momie__paragraphes { margin-top: 1rem; max-width: 36rem; align-self: center; }
+.momie__paragraphes p + p { margin-top: .85rem; }
+.contraste em { display: inline-block; }
+.momie__paragraphes .contraste { font: 400 clamp(1.95rem, 8.6vw, 3.1rem) / 1.08 var(--titres); margin-block: 1.1rem; }
+.contraste em:first-of-type { font-weight: 800; }
+.contraste em:last-of-type { font-weight: 200; color: var(--rouge-noel); }
+.momie__paragraphes em .mot { white-space: nowrap; }
+.momie__paragraphes p:not(.contraste) em { font-family: var(--titres); font-weight: 600; font-size: 1.55em; line-height: .8; color: var(--rouge-noel); }
+.noeuds { width: 100vw; height: 2.6rem; margin-left: calc(50% - 50vw); }
+.noeud { fill: var(--rouge-noel); transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .45s cubic-bezier(.3, 1.9, .5, 1); }
+.noeud.noue { transform: none; }
+
+/* Question 4 : bordeaux, presque rien */
+.scene--mots { --fond: var(--bordeaux); }
+.scene--mots .question { font-size: clamp(2.4rem, 11.5vw, 4.5rem); text-align: center; }
+.scene--mots .tete { position: absolute; left: var(--marge); right: var(--marge); top: var(--haut); }
+.scene--mots[data-etape="reponse"] .tete { transform: translateY(var(--centre)); opacity: 0; transition: opacity .9s; }
+.miroir { position: relative; margin-block: auto; width: 100vw; margin-left: calc(50% - 50vw); text-align: center; }
+.miroir__mot { overflow: hidden; font: 420 min(27vw, 14rem) / 1.14 var(--titres); letter-spacing: -.015em; }
+.miroir__mot span { display: inline-block; }
+.miroir__mot--haut span { transform: translateY(104%); }
+.miroir__mot--haut.visible span { transform: none; transition: transform 1.5s var(--glisse); }
+.miroir__mot--bas span { transform: translateY(-104%); opacity: .2; }
+.miroir__mot--bas.visible span { transform: none; opacity: 1; transition: transform 1.7s var(--glisse), opacity 1.7s; }
+#fil-mots { width: 100%; height: 2px; }
+.miroir__liaison { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%); padding: 0 .55em .1em; background: var(--bordeaux); font: 400 clamp(1.6rem, 6vw, 2.4rem) / 1 var(--main); color: var(--or-clair); opacity: 0; }
+.miroir__liaison.visible { opacity: 1; transition: opacity .8s; }
+.scene--mots .suite { margin-top: 0; }
+
+/* Question 5 : l'aube */
+.scene--voeux { --fond: #2B1213; }
+.scene--voeux { transition: color 2.2s .3s; }
+.scene--voeux.leve { --encre: var(--brun); --fil: var(--or-ancien); }
+.aube { position: absolute; inset: 0; opacity: 0; background: linear-gradient(#F0D8A8, #F9E9C9 45%, #FFF8EA); }
+.scene--voeux.leve .aube { opacity: 1; transition: opacity 2.6s ease-in-out; }
+.scene--voeux .question { font-size: clamp(2.35rem, 11vw, 4.75rem); text-align: center; }
+.voeux__paragraphes { margin-top: 1.75rem; font-size: clamp(1.25rem, 1.12rem + .65vw, 1.625rem); }
+.voeux__paragraphes p + p { margin-top: 1.15rem; }
+.horizon { position: relative; min-height: 88svh; margin-top: 3rem; display: flex; flex-direction: column; text-align: center; }
+.horizon__ciel { position: absolute; top: 0; bottom: 5.4rem; left: 50%; width: 100vw; margin-left: -50vw; overflow: hidden; }
+.soleil { position: absolute; left: 50%; bottom: 0; width: min(118vw, 74svh); aspect-ratio: 1; margin-left: calc(min(118vw, 74svh) / -2); border-radius: 50%; background: radial-gradient(circle at 50% 42%, #FFFDF3, #FFE9B4 45%, #F3C678); transform: translateY(100%); }
+.horizon.leve .soleil { transform: translateY(24%); transition: transform 3.6s cubic-bezier(.2, .7, .2, 1); }
+.voeux__final { position: relative; margin: auto; padding: 1rem 0 4rem; max-width: 17ch; font: 460 clamp(2.3rem, 10.4vw, 4.5rem) / 1.04 var(--titres); text-wrap: balance; }
+#fil-voeux { position: absolute; left: 50%; bottom: 5.35rem; width: 100vw; margin-left: -50vw; height: 2px; }
+.horizon .suite { align-self: center; margin: 0 0 .6rem; }
+.horizon .suite::after { display: none; }
+
+
+/* 8. ACTE 4 : SES PHOTOGRAPHIES
+   ========================================================================== */
+.scene--toi { --fond: #1F4538; }
+.mur { background: radial-gradient(90% 60% at 50% 38%, #2F5F4E, #1F4538 60%, #143026); }
+.scene--toi .corps { position: absolute; inset: 0; min-height: 0; max-width: none; justify-content: space-between; padding-bottom: calc(.6rem + env(safe-area-inset-bottom)); }
+.scene--toi .suite { margin-top: 0; flex: none; }
+.toi__titres { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
+.toi__titres .manuscrit { font-size: clamp(1.25rem, 5.5vw, 2rem); }
+.toi__titre { font: 400 clamp(3.6rem, 17vw, 6.5rem) / .85 var(--titres); }
+
+.galerie-hote { flex: 1; min-height: 0; display: flex; flex-direction: column; width: 100vw; margin-left: calc(50% - 50vw); }
+.galerie {
+  container-type: size;   /* les cadres se calent sur la hauteur réellement disponible */
+  flex: 1; min-height: 0; display: flex; align-items: flex-start; list-style: none;
+  overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.galerie::-webkit-scrollbar { display: none; }
+.planche { flex: none; scroll-snap-align: center; padding-inline: clamp(1rem, 4vw, 3rem); position: relative; }
+.planche .fil { position: absolute; left: 0; top: 0; width: 100%; height: 3.5rem; }
+.planche {
+  --passe: clamp(.8rem, 3.4vw, 1.5rem);
+  --rail: 3.4rem;
+  --h: min(34rem, calc(100cqh - var(--rail) - 2 * var(--passe) - 10px - var(--legende, 0rem) - 1.2rem));
+}
+.planche.legendee { --legende: 3rem; }
+.planche:nth-child(3n+2) { --h: min(30rem, calc((100cqh - var(--rail) - 2 * var(--passe) - 10px - var(--legende, 0rem) - 1.2rem) * .9)); }
+
+/* Un cadre : bordure fine, passe-partout ivoire, photographie */
+.cadre {
+  display: block; margin-top: var(--rail); padding: var(--passe);
+  background: #FBF6EA; border: 5px solid var(--bordeaux);
+  box-shadow: 0 1.4rem 1.8rem -.8rem rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(0, 0, 0, .3);
+  opacity: 0; transform: translateY(-1.2rem) rotate(-1.4deg); transform-origin: 50% -3rem;
+}
+.planche.vue .cadre { opacity: 1; transform: none; transition: opacity .7s .15s, transform 1.5s .15s cubic-bezier(.25, 1.3, .4, 1); }
+.photo { position: relative; display: block; overflow: hidden; background: var(--beige); }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cadre .photo { height: min(var(--h), calc((100vw - 5.6rem) / var(--ratio))); aspect-ratio: var(--ratio); }
+.cadre .photo img { clip-path: inset(0 0 100% 0); }
+.planche.vue .photo img { clip-path: inset(0); transition: clip-path 1.2s .7s var(--cinema); }
+.legende { margin-top: .7rem; text-align: center; min-height: 1.3em; }
+.galerie__reperes { flex: none; display: flex; align-items: center; justify-content: center; gap: .5rem; font-size: 1rem; }
+.galerie__reperes button { width: 3rem; height: 3rem; display: grid; place-items: center; }
+.galerie__reperes button svg { width: 1.6rem; fill: none; stroke: var(--or); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.galerie__reperes button:disabled { opacity: .3; cursor: default; }
+.galerie__reperes output { min-width: 5rem; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* Emplacement en attente d'une photographie */
+.attente { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .35rem; padding: .5rem; text-align: center; color: var(--brun); font-size: 1rem; line-height: 1.25; background: repeating-linear-gradient(135deg, #E9D8BC 0 11px, #E4D1B1 11px 12px); }
+.attente svg { width: 2.6rem; fill: none; stroke: var(--or-ancien); stroke-width: 1.6; }
+.attente small { font-size: .875rem; overflow-wrap: anywhere; }
+
+
+/* 9. ACTE 5 : NOUS
+   ========================================================================== */
+.scene--nous { --fond: var(--bordeaux); }
+.scene--nous .fond { background: radial-gradient(100% 60% at 50% 20%, #641A27, var(--bordeaux) 60%, #2B090F); }
+.scene--nous .corps { max-width: 72rem; }
+.nous__images:has(.affiche) { min-height: calc(100svh - var(--haut) - 1.5rem); display: grid; align-content: center; }
+.nous__mots { width: 100%; max-width: 44rem; margin-inline: auto; padding-top: 1rem; display: flex; flex-direction: column; flex: 1; }
+#fil-nous { width: 100vw; height: 4.5rem; margin-left: calc(50% - 50vw); }
+.nous__paragraphes { margin-bottom: 1.5rem; }
+.nous__paragraphes p + p { margin-top: 1rem; }
+.nous__paragraphes em { display: block; margin-top: .35rem; font: 420 clamp(2rem, 9vw, 3.3rem) / 1.06 var(--titres); color: var(--or-clair); }
+
+/* a) L'affiche de film */
+.affiche { position: relative; overflow: hidden; width: min(100%, calc((100svh - var(--haut) - 1.5rem) * .667)); aspect-ratio: 2 / 3; margin-inline: auto; background: #1C070B; box-shadow: 0 1.6rem 3rem -1rem rgba(0, 0, 0, .7); container-type: inline-size; }
+.affiche__fond { position: absolute; inset: 0 0 24%; }
+.affiche__fond img { transform: scale(1.12); }
+.affiche.vue .affiche__fond img { transform: none; transition: transform 5s var(--glisse); }
+.affiche::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(28, 7, 11, .35), transparent 22%, transparent 42%, #1C070B 76%); }
+.affiche .attente { padding-bottom: 30%; }
+.affiche__bas { position: absolute; z-index: 1; inset: auto 6cqw 5cqw; text-align: center; }
+.affiche__titre { font: 400 41cqw / .72 var(--titres); letter-spacing: -.02em; color: var(--ivoire); padding-bottom: 3cqw; }
+.affiche__accroche { font: 400 7.6cqw / 1.2 var(--main); color: var(--or-clair); }
+.affiche__bandeau { display: flex; gap: 2cqw; margin-block: 3.5cqw 3cqw; }
+.affiche__bandeau .photo { flex: 1; aspect-ratio: 1.25; }
+.affiche__bandeau .attente > span, .affiche__bandeau .attente small { display: none; }
+.affiche__bandeau .attente { padding: 0; }
+.affiche__bandeau .attente svg { width: 40%; }
+.affiche__generique { font: 500 max(3.7cqw, .8125rem) / 1.3 var(--lecture); color: #E3CFA6; }
+.affiche .revele { opacity: 0; transform: translateY(4cqw); }
+.affiche.vue .revele { opacity: 1; transform: none; transition: opacity 1.2s var(--d), transform 1.4s var(--d) var(--glisse); }
+
+/* b) Le collage éditorial */
+.collage { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); align-items: start; }
+.collage h3 { grid-column: 1 / -1; grid-row: 1; font: 400 min(40vw, 13rem) / .72 var(--titres); padding-bottom: .12em; }
+.collage .photo { border: 6px solid #FBF6EA; box-shadow: 0 1.2rem 1.6rem -.9rem rgba(0, 0, 0, .7); aspect-ratio: var(--ratio); opacity: 0; transform: translateY(2rem) rotate(var(--r)); }
+.collage .photo:nth-of-type(1) { grid-column: 1 / 9; --r: -1.5deg; }
+.collage .photo:nth-of-type(2) { grid-column: 5 / 13; margin-top: -14%; --r: 1.8deg; z-index: 1; }
+.collage .photo:nth-of-type(3) { grid-column: 1 / 7; margin-top: -9%; --r: -.6deg; }
+.collage .photo:nth-of-type(4) { grid-column: 7 / 13; margin-top: 4%; --r: 1.2deg; }
+.collage .photo:nth-of-type(n+5) { grid-column: span 6; margin-top: 4%; --r: -.8deg; }
+.collage .photo.vue { opacity: 1; transform: rotate(var(--r)); transition: opacity .8s, transform 1.2s var(--glisse); }
+
+/* c) La grande photographie */
+.grande { position: relative; width: 100vw; margin: calc(var(--haut) * -1) calc(50% - 50vw) 0; height: 78svh; }
+.grande .photo { position: absolute; inset: 0; }
+.grande .photo { background: none; -webkit-mask-image: linear-gradient(#000 58%, transparent); mask-image: linear-gradient(#000 58%, transparent); }
+.grande .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(43, 9, 15, .5), transparent 24%); }
+.grande h3 { position: absolute; left: var(--marge); bottom: -.02em; font: 400 min(44vw, 15rem) / .72 var(--titres); padding-bottom: .12em; }
+
+/* d) La galerie : mêmes cadres que pour ses portraits */
+.nous__images .galerie-hote { height: calc(100svh - var(--haut) - 4rem); }
+.nous__images .galerie-hote .cadre { border-color: var(--or-ancien); }
+
+
+/* 10. ACTE 6 : LE DERNIER MESSAGE
+   ========================================================================== */
+.scene--finale { --fond: var(--nuit-sapin); }
+.nuit { background: linear-gradient(#091612, #10271F 60%, #1D4034); }
+.scene--finale .corps { align-items: center; text-align: center; padding-top: calc(1.1rem + env(safe-area-inset-top)); padding-bottom: calc(.75rem + env(safe-area-inset-bottom)); }
+/* Le sapin tient entre les deux repères du haut : pas d'effacement ici */
+@media (min-height: 38rem) { .scene--finale .defile { -webkit-mask-image: none !important; mask-image: none !important; } }
+.sapin { position: relative; flex: none; height: clamp(8.5rem, 26svh, 19rem); aspect-ratio: 300 / 360; transform: translateY(var(--centre, 20svh)) scale(1.65); }
+.scene--finale[data-etape="message"] .sapin { transform: none; transition: transform 1.8s var(--cinema); }
+.sapin img, .sapin .fil { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sapin img { opacity: 0; }
+.sapin.dessine img { opacity: 1; transition: opacity 3s; }
+.sapin .fil path { stroke-width: 2; }
+.boule { opacity: 0; transition: opacity .8s; }
+.boule.allumee { opacity: 1; }
+.boule .lumiere { opacity: .17; }
+.sapin.brille .boule .lumiere { opacity: .4; transition: opacity 1.6s; }
+.etoile { fill: #FFF0C4; transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.sapin.dessine .etoile { transform: none; transition: transform 1.2s cubic-bezier(.3, 1.7, .5, 1); }
+.sapin.brille .etoile { animation: etoile 5s ease-in-out infinite; }
+@keyframes etoile { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); } }
+
+.finale__mots { display: flex; flex-direction: column; align-items: center; max-width: 36rem; margin-block: auto; }
+.finale__adresse { margin-top: .6rem; font-size: clamp(2.2rem, 10vw, 3.2rem); line-height: 1.15; color: var(--or-clair); }
+.finale__paragraphes { margin-top: .5rem; font-size: clamp(1.0625rem, .98rem + .5vw, 1.375rem); line-height: 1.42; text-wrap: pretty; }
+.finale__paragraphes p + p { margin-top: .5rem; }
+.finale__souhait { margin-top: .9rem; font: 430 clamp(2.3rem, 10.6vw, 4.25rem) / 1.02 var(--titres); text-wrap: balance; }
+.finale__signature { margin-top: .6rem; color: var(--or-clair); font-size: clamp(1.7rem, 7vw, 2.25rem); }
+.finale__signataire { color: var(--or-clair); font-size: clamp(1.7rem, 7vw, 2.25rem); }
+.finale__signature, .finale__signataire { white-space: normal; }
+.finale__signataire:empty { display: none; }
+.finale__signataire, .recommencer { opacity: 0; visibility: hidden; transition: opacity 1.6s; }
+.finale__signataire.prete, .recommencer.prete { opacity: 1; visibility: visible; }
+.recommencer { margin-top: .5rem; min-height: 2.75rem; padding-inline: 1rem; font-size: 1.0625rem; text-decoration: underline; text-decoration-color: var(--or); text-decoration-thickness: 1px; text-underline-offset: .4em; }
+
+
+/* 11. FENÊTRES
+   ========================================================================== */
+dialog { border: 0; margin: 0; max-width: none; max-height: none; color: var(--ivoire); }
+dialog::backdrop { background: rgba(9, 22, 18, .72); }
+.fermer { min-height: 3rem; font-weight: 500; text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: .4em; }
+
+.sommaire { width: min(24rem, 88vw); height: 100%; overflow-y: auto; padding: calc(1.25rem + env(safe-area-inset-top)) var(--marge) var(--bas); background: var(--vert-sapin); }
+.sommaire[open] { animation: glisse .55s var(--glisse); }
+@keyframes glisse { from { transform: translateX(-100%); } to { transform: none; } }
+.sommaire h2 { font: 400 3rem / 1 var(--titres); margin-bottom: .75rem; }
+.sommaire ol { list-style: none; border-left: 1.8px solid var(--or); }
+.sommaire li button { position: relative; display: block; width: 100%; min-height: 3rem; padding: .5rem 0 .5rem 1.4rem; text-align: left; font-size: 1.1875rem; line-height: 1.3; }
+.sommaire li button::before { content: ""; position: absolute; left: -6px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--vert-sapin); border: 1.8px solid var(--or); }
+.sommaire li button[aria-current]::before { background: var(--or-clair); }
+.sommaire li button[aria-current] { font-weight: 700; }
+.sommaire__note { margin-top: 1rem; font-style: italic; }
+.sommaire__astuce { margin: 1rem 0; font-size: 1.0625rem; line-height: 1.4; }
+
+.visionneuse { width: 100%; height: 100%; background: rgba(9, 22, 18, .96); }
+.visionneuse[open] { display: grid; grid-template-rows: 1fr auto; justify-items: center; padding: calc(.75rem + env(safe-area-inset-top)) .75rem env(safe-area-inset-bottom); animation: fondu .4s; }
+@keyframes fondu { from { opacity: 0; } }
+.visionneuse figure { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; }
+.visionneuse img { max-width: 100%; object-fit: contain; min-height: 0; flex: 0 1 auto; }
+.visionneuse figcaption { padding-top: .5rem; text-align: center; }
+.visionneuse figcaption:empty { display: none; }
+
+.secours { position: fixed; inset: 0; z-index: 9; display: grid; place-content: center; padding: 2rem; text-align: center; background: var(--nuit-sapin); color: var(--ivoire); }
+
+
+/* 12. PETITS ET GRANDS ÉCRANS (la base ci-dessus est pensée pour le téléphone)
+   ========================================================================== */
+@media (max-height: 44rem) and (max-width: 48rem) {
+  :root { --corps-texte: clamp(1.0625rem, .98rem + .5vw, 1.25rem); }
+  .lettre__titre { margin-top: .5rem; }
+  #fil-lettre { height: 4.25rem; }
+  .sapin { height: 21svh; }
+  .finale__adresse { margin-top: .3rem; }
+  .finale__paragraphes { font-size: 1.0625rem; line-height: 1.38; }
+  .finale__paragraphes p + p { margin-top: .4rem; }
+  .finale__souhait { margin-top: .6rem; }
+  .finale__signature { margin-top: .35rem; }
+  .recommencer { margin-top: .1rem; }
+}
+
+/* Écrans hauts (tablettes) : le texte se place au centre plutôt qu'en haut */
+@media (min-height: 56rem) {
+  .scene--question .tete, .lettre__titre, .sapin { margin-top: auto; }
+  .scene--mots .tete { margin-top: 0; }
+  .finale__mots { margin-block: 1rem auto; }
+}
+
+/* Téléphone tenu à l'horizontale */
+@media (max-height: 30rem) and (orientation: landscape) {
+  :root { --haut: calc(3.2rem + env(safe-area-inset-top)); }
+  .scene--porte .corps { padding-top: 1.6rem; }
+  .porte__nom { font-size: 3.6rem; }
+  .porte__phrases { margin-top: .5rem; }
+  .porte__invitation { font-size: 1.4rem; margin-bottom: 0; }
+  #fil-porte { height: 2.4rem; }
+  .etiquette { width: auto; margin-top: -1.2rem; padding: 2.1rem 1.5rem .8rem; font-size: 1.125rem; }
+  .reprendre { margin-top: 0; }
+  .question { font-size: 3.2rem; }
+  .scene--mots .question, .scene--voeux .question { font-size: 2.8rem; }
+  .miroir__mot { font-size: min(16vw, 27vh); }
+  .voeux__final { font-size: 2.3rem; max-width: 30ch; padding-bottom: 2rem; }
+  .horizon__ciel { bottom: 4.6rem; }
+  #fil-voeux { bottom: 4.55rem; }
+  .toi__titre { font-size: 2.8rem; }
+  .planche { --rail: 1.9rem; --passe: .6rem; }
+  .planche .fil { height: 2rem; }
+  .scene--toi .corps { padding-top: 2.7rem; }
+  .galerie__reperes { position: absolute; right: var(--marge); bottom: .8rem; z-index: 1; }
+}
+
+@media (min-width: 60rem) and (min-height: 34rem) {
+  :root { --marge: 4rem; }
+  .corps { max-width: 62rem; }
+  .scene--lettre .corps { display: grid; grid-template-columns: 1fr; align-content: start; }
+  .scene--aime .corps { padding-top: 9.5rem; }
+  .aime__final { max-width: 20ch; }
+  .premier-plan--gauche { left: -3%; height: 86%; }
+  .premier-plan--droite { display: block; right: -5%; height: 74%; }
+
+  .scene--nous .corps { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 5rem; align-items: center; }
+  .scene--nous .corps:has(.grande), .scene--nous .corps:has(.galerie) { display: block; }
+  .nous__images:has(.affiche) { width: calc((100svh - var(--haut) - 1.5rem) * .667); }
+  .nous__images:has(.collage) { width: min(34rem, 42vw); }
+  .collage h3 { font-size: 11rem; }
+  #fil-nous { width: 100%; margin-left: 0; }
+
+  .scene--finale .corps { max-width: 72rem; display: grid; grid-template-columns: 5fr 6fr; column-gap: 4rem; align-items: center; justify-items: center; text-align: left; padding-block: 3rem; }
+  .sapin { margin-top: 0; height: min(66svh, 36rem); transform: translate(calc(27vw - 6rem), 0); }
+  .finale__mots { align-items: flex-start; margin-block: auto; }
+  .recommencer { padding-inline: 0; }
+}
+
+
+/* 13. MOUVEMENT RÉDUIT
+   Tout reste lisible et complet, sans déplacement ni boucle.
+   ========================================================================== */
+.sans-attente *, .sans-attente *::before, .sans-attente *::after { transition-duration: 1ms !important; transition-delay: 0s !important; animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0s !important; }
+  .visible .mot, .visible .lettre-seule { animation: fondu-doux .5s both !important; }
+  .suite, .porte__phrase, .scene, .aube { transition: opacity .5s !important; }
+}
+@keyframes fondu-doux { from { opacity: 0; } to { opacity: 1; } }
