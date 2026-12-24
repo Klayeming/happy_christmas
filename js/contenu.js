@@ -40,7 +40,7 @@ window.CONTENU = {
     adresse: "{prenom},",
     phrases: [
       "Cette fois, je n'ai pas simplement voulu te souhaiter Joyeux Noël...",
-      "J'ai voulu prendre un instant pour te rappeler à quel point ta présence est précieuse.",
+      "J'ai voulu prendre un instant pour te rappeler à quel point tu es précieuse.",
     ],
     invitation: "Une petite surprise t'attend...",
     bouton: "Découvrir ma surprise",
@@ -52,7 +52,7 @@ window.CONTENU = {
     titre: "À {prenom} {nom}",
     sousTitre: "L'amie et la Maman que je ne mérite pas.",
     texte:
-      "Certaines personnes entrent dans nos vies et deviennent, sans même le savoir, des bénédictions particulières. Aujourd'hui, j'aimerais prendre le temps de te parler de toi.",
+      "Certaines personnes entrent dans nos vies et deviennent, sans même le savoir, des bénédictions particulières. Aujourd'hui, j'aimerais prendre le temps de te parler de toi ; Gabriella KUKA celle dont la distance nous a rapprochée",
     suite: "Ouvrir la première question",
   },
 
@@ -118,7 +118,7 @@ window.CONTENU = {
 
   // Question 5. Le jour se lève pendant la lecture.
   voeux: {
-    question: "En ce jour de Noël et pour ce nouvel an, je te souhaite...",
+    question: "En ce jour de Noël et pour ce nouvel an,",
     paragraphes: [
       "Je te souhaite une vie prospère, pleine de paix et de joie.",
       "Que Dieu te guide et te comble de Ses bienfaits, qu'Il t'accompagne dans toutes tes tâches et dans la réalisation de tes projets, qu'Il t'ouvre de nouvelles voies et te conduise toujours vers ton épanouissement.",
@@ -178,6 +178,13 @@ window.CONTENU = {
         legende: "",
         description: "Photographie de {prenom}",
       },
+      {
+        fichier: "assets/images/her/her6.jpeg",
+        format: "paysage",
+        cadrage: "50% 35%",
+        legende: "",
+        description: "Photographie de {prenom}",
+      },
     ],
     suite: "Continuer",
   },
@@ -191,8 +198,8 @@ window.CONTENU = {
      ------------------------------------------------------------------------- */
   nous: {
     miseEnScene: "affiche",
-    titre: "Nous",
-    accroche: "et les années à venir",
+    titre: "",
+    accroche: "",
     generique: "Avec toi et moi, par la grâce de l'Éternel",
     paragraphes: [
       "Je ne sais pas tout ce que les prochaines années nous réservent, mais je sais une chose : *ta présence dans ma vie est une grâce de l'Éternel.*",
